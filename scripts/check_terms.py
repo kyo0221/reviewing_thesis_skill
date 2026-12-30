@@ -256,6 +256,7 @@ def main(argv=None):
     ap.add_argument("--terms")
     ap.add_argument("--max-defs", type=int, default=5)
     ap.add_argument("--count", nargs="+")
+    ap.add_argument("--since", metavar="REV")
     a = ap.parse_args(argv)
     lines = check_tex.load(a.root)
     t = masked("\n".join(l[2] for l in lines))
@@ -280,6 +281,15 @@ def main(argv=None):
     if a.terms:
         check_banned(t, load_terms(a.terms), add)
 
+    if a.since is not None:
+        import changed_lines
+        try:
+            changed = changed_lines.changed_lines(os.path.dirname(os.path.abspath(a.root)), a.since)
+        except ValueError as e:
+            print("error: --since: %s" % e, file=sys.stderr)
+            return 2
+        findings = [f for f in findings
+                    if lines[f[0]][1] in changed.get(lines[f[0]][0].replace(os.sep, "/"), ())]
     findings.sort(key=lambda f: (f[0], f[1]))
     cnt = dict.fromkeys(check_tex.SEV_ORDER, 0)
     for i, col, sev, cid, msg, ex in findings:

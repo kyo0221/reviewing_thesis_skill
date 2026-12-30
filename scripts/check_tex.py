@@ -325,6 +325,7 @@ def main(argv=None):
     ap.add_argument("--rules", action="append", default=[])
     ap.add_argument("--only")
     ap.add_argument("--files", nargs="+")
+    ap.add_argument("--since", metavar="REV")
     a = ap.parse_args(argv)
     default = os.path.join(os.path.dirname(os.path.abspath(__file__)), "rules_ja.tsv")
     rules = load_rules([default] + a.rules)
@@ -342,6 +343,15 @@ def main(argv=None):
             ab = os.path.join(base, rel)
             return any(rel.endswith(p) or ab.endswith(p) for p in pats)
         found = [f for f in found if ok(lines[f[0]][0])]
+    if a.since is not None:
+        import changed_lines
+        try:
+            changed = changed_lines.changed_lines(base, a.since)
+        except ValueError as e:
+            print("error: --since: %s" % e, file=sys.stderr)
+            return 2
+        found = [f for f in found
+                 if lines[f[0]][1] in changed.get(lines[f[0]][0].replace(os.sep, "/"), ())]
     found.sort(key=lambda f: (f[0], f[1]))
     cnt = dict.fromkeys(SEV_ORDER, 0)
     for i, col, sev, cid, msg, ex in found:
