@@ -123,6 +123,15 @@ class LinkTest(RepoCase):
         self.assertEqual(len(problems), 1, problems)
         self.assertTrue(problems[0].startswith("templates/x.md:2: "))
 
+    def test_references_dir_is_checked(self):
+        self.write("SKILL.md", "[a](references/a.md)\n")
+        self.write("references/a.md", "[x](missing.md) [t](../templates/t.md)\n")
+        self.write("templates/t.md", "t\n")
+        problems = check_skill.check_links(self.root)
+        self.assertEqual(len(problems), 1, problems)
+        self.assertTrue(problems[0].startswith("references/a.md:1: "), problems)
+        self.assertIn("missing.md", problems[0])
+
 
 class CloneUrlTest(RepoCase):
     README = "# t\n\n```\ngit clone https://github.com/owner/repo.git dest\n```\n"

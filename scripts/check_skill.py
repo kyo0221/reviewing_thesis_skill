@@ -69,7 +69,7 @@ def prose_lines(path):
 def check_links(root):
     root = Path(root)
     problems = []
-    for path in sorted([*root.glob("*.md"), *root.glob("templates/**/*.md")]):
+    for path in sorted([*root.glob("*.md"), *root.glob("references/**/*.md"), *root.glob("templates/**/*.md")]):
         for number, line in prose_lines(path):
             for target in LINK_RE.findall(line):
                 if target.startswith(("http://", "https://", "mailto:", "#")):

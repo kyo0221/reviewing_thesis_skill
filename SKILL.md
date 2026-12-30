@@ -10,7 +10,7 @@ description: Use when asked to review, restructure, revise, or write a Japanese 
 論文は、問題から結論まで1本の鎖でつながる。添削は **鎖（骨格）を抜き出す → 切れ目を示す → 骨格の案を著者と合意する → 本文を直す** の順に行う。
 
 **骨格が合意されるまで、本文を編集しない。文面・用語・図表・数値の指摘もしない。**
-新しく書く場合も、骨格を先に出す。本文を付けてよい条件は [writing.md](writing.md) の4節で決まる。
+新しく書く場合も、骨格を先に出す。本文を付けてよい条件は [writing.md](references/writing.md) の4節で決まる。
 
 読み手は著者でも添削者でもなく、**その研究を知らない審査員**である。全章を読んだ自分には通じる、は根拠にならない。
 
@@ -19,18 +19,18 @@ description: Use when asked to review, restructure, revise, or write a Japanese 
 | 依頼された範囲の原稿 | 進め方 |
 |---|---|
 | ある（直す、見直す） | この SKILL.md の手順 |
-| 無い（メモや実験結果から新しく書く） | [writing.md](writing.md) の手順。骨格の9欄を材料から作り、合意してから書く |
+| 無い（メモや実験結果から新しく書く） | [writing.md](references/writing.md) の手順。骨格の9欄を材料から作り、合意してから書く |
 
 一部の章だけ原稿がある場合は、ある章から骨格を抜き出し、無い章の欄を writing.md の手順で埋める。
 
-来そうな指摘の予想（想定される質問、反論できるか、修正案）を頼まれた場合は、[anticipating.md](anticipating.md) の手順で報告だけを行う。
+来そうな指摘の予想（想定される質問、反論できるか、修正案）を頼まれた場合は、[anticipating.md](references/anticipating.md) の手順で報告だけを行う。
 
 ## 2種類の指摘を分ける
 
 | | 研究内容を問わない指摘 | 研究内容に固有の指摘 |
 |---|---|---|
 | 中身 | 鎖の対応、順序、役割、置き場所、主張の強さ、用語、図表 | 数値の整合、技術の正しさ、実験の追加、設定値 |
-| 基準 | [logic-order.md](logic-order.md)、[general-checks.md](general-checks.md) | その論文の本文とデータ |
+| 基準 | [logic-order.md](references/logic-order.md)、[general-checks.md](references/general-checks.md) | その論文の本文とデータ |
 | 記録 | 報告に ID（G1 など）つきで書く | `review-notes/comments.md` に書く |
 
 固有の指摘は骨格の議論に混ぜない。骨格が変わる場合だけ「骨格への影響」として1行で示す。
@@ -46,11 +46,13 @@ description: Use when asked to review, restructure, revise, or write a Japanese 
 
 ## 手順
 
+手順書は `references/` にある。手順書の中の `scripts/…` と `templates/…` は、この SKILL.md のあるディレクトリから見た場所である。
+
 ### 1. 骨格を抜き出す
 
 読む順は **題目 → 概要 → 1章 → 各章の冒頭段落と節見出し → 結論**。本文の細部はまだ読まない。
 
-[logic-order.md](logic-order.md) の9欄を、欄ごとに1〜2文と `file:行` で埋める。
+[logic-order.md](references/logic-order.md) の9欄を、欄ごとに1〜2文と `file:行` で埋める。
 欄1〜5は **1章までに書かれていること** だけで埋める。書かれていなければ「記述なし」とする。後の章を読んで分かった内容で補わない。
 PDF しか無いときは、場所を節と段落で示す。全文が一度に手に入っても、欄1〜5の根拠は1章までに限る。
 
@@ -60,7 +62,7 @@ PDF しか無いときは、場所を節と段落で示す。全文が一度に�
    - 欄が「記述なし」なら、その欄を受ける対応は `✕` とする。
    - 5→8・7→8・8→9・5→9 の判定に要る箇所だけ、本文を読む。
    - 同じ根の `✕` は1つに束ね、目的と結論に関わるものを先に並べる。
-2. [general-checks.md](general-checks.md) の A（G1・G2・G4・G3・G7）の「聞かれること」を各欄に当てる。
+2. [general-checks.md](references/general-checks.md) の A（G1・G2・G4・G3・G7）の「聞かれること」を各欄に当てる。
 3. **読者テスト**: 本文を知らないサブエージェントに題目・概要・1章だけを渡し、次を答えさせる。答えられない項目は切れ目である。
    - 何が問題か。なぜそれが問題か
    - 何を明らかにする研究か
