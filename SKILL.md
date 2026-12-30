@@ -1,6 +1,6 @@
 ---
 name: reviewing-master-thesis
-description: Use when asked to review, restructure, revise, or write a Japanese master's thesis (修士論文・修論・学位論文) — 添削、論理構造・章構成の整理、話の流れが通らない、目的と内容が合わない、指導教員コメントへの対応、提出前の見直し、研究メモや実験結果から章を新しく書く、序論・概要・結論の執筆や下書き。
+description: Use when asked to review, restructure, revise, or write a Japanese master's thesis (修士論文・修論・学位論文) — 添削、論理構造・章構成の整理、話の流れが通らない、目的と内容が合わない、指導教員コメントへの対応、提出前の見直し、研究メモや実験結果から章を新しく書く、序論・概要・結論の執筆や下書き、審査や指導教員から来そうな指摘・想定質問の予想と、それへの反論・修正案の検討。
 ---
 
 # 修士論文の添削と執筆（論理構造の整理）
@@ -22,6 +22,8 @@ description: Use when asked to review, restructure, revise, or write a Japanese 
 | 無い（メモや実験結果から新しく書く） | [writing.md](writing.md) の手順。骨格の9欄を材料から作り、合意してから書く |
 
 一部の章だけ原稿がある場合は、ある章から骨格を抜き出し、無い章の欄を writing.md の手順で埋める。
+
+来そうな指摘の予想（想定される質問、反論できるか、修正案）を頼まれた場合は、[anticipating.md](anticipating.md) の手順で報告だけを行う。
 
 ## 2種類の指摘を分ける
 
