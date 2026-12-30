@@ -4,6 +4,7 @@
 """
 import argparse
 import bisect
+import fnmatch
 import os
 import re
 import sys
@@ -164,6 +165,48 @@ def preamble_newcommand_mask(t, pre_end):
     return pre + t[pre_end:]
 
 
+def parse_scope(spec):
+    """規則の4列目を (種類, 値) にする。指定なしは None、不正なら ValueError。"""
+    spec = spec.strip()
+    if not spec:
+        return None
+    kind, _, value = spec.partition(":")
+    if value and kind == "file":
+        return kind, value
+    if value and kind == "chapter":
+        try:
+            return kind, re.compile(value)
+        except re.error:
+            pass
+    raise ValueError(spec)
+
+
+def chapter_titles(t):
+    """行ごとの「現在の章」の見出し (最初の見出しより前は None)。
+    \\chapter が1つも無い文書では \\section を章とみなす。"""
+    titles = [None] * (t.count("\n") + 1)
+    for cmd in ("chapter", "section"):
+        heads = []
+        for m in re.finditer(r"\\%s\*?\s*(?:\[[^\]]*\]\s*)?\{" % cmd, t):
+            end = match_brace(t, m.end() - 1)
+            if end >= 0:
+                heads.append((t.count("\n", 0, m.start()), t[m.end():end]))
+        if heads:
+            for row, title in heads:
+                titles[row:] = [title] * (len(titles) - row)
+            break
+    return titles
+
+
+def in_scope(scope, title, rel):
+    if scope is None:
+        return True
+    kind, value = scope
+    if kind == "file":
+        return fnmatch.fnmatch(rel.replace(os.sep, "/"), value)
+    return title is not None and value.search(title) is not None
+
+
 def load_rules(paths):
     rules = []
     for p in paths:
@@ -176,7 +219,12 @@ def load_rules(paths):
                 if len(cols) < 3 or cols[0] not in SEV_ORDER:
                     print("warning: %s:%d: bad rule line" % (p, n), file=sys.stderr)
                     continue
-                rules.append((cols[0], re.compile(cols[1]), cols[2]))
+                try:
+                    scope = parse_scope(cols[3] if len(cols) > 3 else "")
+                except ValueError:
+                    print("warning: %s:%d: bad scope" % (p, n), file=sys.stderr)
+                    continue
+                rules.append((cols[0], re.compile(cols[1]), cols[2], scope))
     return rules
 
 
@@ -200,8 +248,11 @@ def check(lines, rules):
     # word / date
     mm = arg_masked(math_masked(t))
     off = 0
-    for row in mm.split("\n"):
-        for sev, rx, msg in rules:
+    titles = chapter_titles(preamble_newcommand_mask(t, pre_end))
+    for i, row in enumerate(mm.split("\n")):
+        for sev, rx, msg, scope in rules:
+            if not in_scope(scope, titles[i], lines[i][0]):
+                continue
             for r in rx.finditer(row):
                 add(off + r.start(), sev, "word", msg)
         off += len(row) + 1
